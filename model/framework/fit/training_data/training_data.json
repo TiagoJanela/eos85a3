@@ -46,7 +46,7 @@
       "copied_from": "eos7w6n",
       "evidence": "arXiv 2007.02835",
       "confidence": "high",
-      "note": "GROVER was pretrained on these molecules before it was trained on this model's data."
+      "note": "GROVER was pretrained on these molecules before it was trained on this model's data. The model also takes 200 RDKit descriptors as input, scaled with distributions fitted on 100,000 unreleased Novartis compounds (descriptastorus, see eos7w6n)."
     },
     {
       "name": "grover-pretraining-zinc15",
