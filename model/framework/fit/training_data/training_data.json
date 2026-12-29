@@ -5,18 +5,19 @@
   "subtask": "Property calculation or prediction",
   "ml_task": "regression",
   "status": "extracted",
-  "caveat": "The model averages 3 fine-tuned GROVER folds, each trained on its own ~80% split of this table; the splits were not recorded.",
+  "caveat": "The model averages three networks, each trained on 3,360 of the 4,200 molecules of the source table. The file has the 4,177 that trained at least one; 23 trained none.",
   "licence_note": "Licence values are copied from the October record and are under review.",
   "label_origin": "measured",
   "negatives": "none",
-  "training_subset": "superset",
+  "training_subset": "train_split",
+  "n_trained": 4177,
   "data_match": "exact",
   "endpoints": [
     {
       "name": "lipo",
       "status": "extracted",
       "file": "data/lipo.csv",
-      "n_rows": 4200,
+      "n_rows": 4177,
       "label_type": "continuous",
       "label_rule": "logD, octanol/water, at pH 7.4 (no unit)",
       "n_excluded": 0,
@@ -27,8 +28,9 @@
       "data_license": "CC-BY-SA-3.0",
       "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
       "data_license_basis": "database-terms",
-      "evidence": "predict.py averages fold_0/1/2 (ensemble_size 3); GROVER's recipe uses --num_folds 3 with 80/10/10 splits; same case as eos481p and eos5smc; each checkpoint's data_scaler mean fits 3,360 rows (80% of 4,200)",
-      "note": "octanol/water distribution; MoleculeNet via the GROVER finetuning mirror, which is not this model's own repo - the benchmark is identical, the provenance is the mirror"
+      "evidence": "The training rows were rebuilt with the GROVER recipe (scaffold split 80/10/10, seeds 0, 1 and 2): https://github.com/tencent-ailab/grover/blob/afcf06bc30f3af93b8e4a74be7069d88c675b3f4/README.md. The mean and standard deviation of the training labels, saved in each checkpoint, equal those of the rebuilt splits.",
+      "note": "octanol/water distribution; MoleculeNet via the table in the GROVER repository",
+      "confidence": "high"
     }
   ],
   "libraries": [
